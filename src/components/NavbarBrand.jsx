@@ -13,6 +13,7 @@ export default function NavbarBrand({ image = lightLogo }) {
         width={image.width}
         height={image.height}
         loading="lazy"
+        style={{ aspectRatio: `${image.width} / ${image.height}` }}
         className="h-auto w-12 shrink-0"
       />
       <span className="whitespace-nowrap font-body text-[17px] font-[800] leading-[1.05] tracking-[0.02em] md:text-[21px]">

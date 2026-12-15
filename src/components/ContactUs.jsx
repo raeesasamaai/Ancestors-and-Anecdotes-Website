@@ -1210,11 +1210,11 @@ export default function ContactUs() {
                     Select an option
                   </option>
 
-                  <option value="R5000 - R7000">
+                  <option value="R900 - R2500">
                     R900 - R2500
                   </option>
 
-                  <option value="R5000 - R7000">
+                  <option value="R2500 - R5000">
                     R2500 - R5000
                   </option>
 
