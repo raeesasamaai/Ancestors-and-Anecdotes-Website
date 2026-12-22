@@ -3640,7 +3640,7 @@ export default function Examples() {
   return (
     <>
       <section
-        id="examples"
+        // id="examples"
         className="
           min-h-screen
 

@@ -1,116 +1,64 @@
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useEffect } from "react";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+export default function ScrollFadeTransition({ from, to }) {
+  useEffect(() => {
+    const previousSection = document.querySelector(from);
+    const nextSection = document.querySelector(to);
 
-export default function ScrollFadeTransition({
-  from,
-  to,
-  start = "top bottom",
-  end = "top 20%",
-  fadeInNext = true,
-}) {
-  useGSAP(
-    () => {
-      const previousSection = document.querySelector(from);
-      const nextSection = document.querySelector(to);
+    if (!previousSection || !nextSection) {
+      return undefined;
+    }
 
-      if (!previousSection || !nextSection) {
-        console.warn(
-          `ScrollFadeTransition could not find "${from}" or "${to}".`
-        );
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+    let frame = 0;
+
+    const clear = () => {
+      previousSection.style.opacity = "";
+      nextSection.style.opacity = "";
+    };
+
+    const update = () => {
+      frame = 0;
+
+      if (!finePointer.matches || reducedMotion.matches) {
+        clear();
         return;
       }
 
-      const mediaQuery = gsap.matchMedia();
-
-      mediaQuery.add(
-        "(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)",
-        () => {
-          const timeline = gsap.timeline({
-            scrollTrigger: {
-              trigger: nextSection,
-
-              // Begins when the next section first enters the viewport.
-              start,
-
-              // Finishes when the next section reaches 35% from the top.
-              end,
-
-              // Connects animation progress directly to scrolling.
-              scrub: true,
-
-              invalidateOnRefresh: true,
-            },
-          });
-
-          // Fade and slightly scale the previous section.
-          timeline.fromTo(
-            previousSection,
-            {
-              opacity: 1,
-              
-            },
-            {
-              opacity: 0,
-              
-              transformOrigin: "center center",
-              ease: "none",
-            },
-            0
-          );
-
-          // Optionally fade the incoming section in.
-          if (fadeInNext) {
-            timeline.fromTo(
-              nextSection,
-              {
-                opacity: 0.5,
-              },
-              {
-                opacity: 1,
-                ease: "0.5",
-              },
-              0
-            );
-          }
-
-          return () => {
-            timeline.kill();
-          };
-        }
+      const rect = nextSection.getBoundingClientRect();
+      const start = window.innerHeight;
+      const end = window.innerHeight * 0.2;
+      const progress = Math.min(
+        Math.max((start - rect.top) / (start - end), 0),
+        1
       );
 
-      mediaQuery.add(
-        "(prefers-reduced-motion: reduce), (hover: none), (pointer: coarse)",
-        () => {
-          gsap.set([previousSection, nextSection], {
-            clearProps: "opacity,transform,visibility",
-          });
-        }
-      );
+      previousSection.style.opacity = String(1 - progress);
+      nextSection.style.opacity = String(0.5 + 0.5 * progress);
+    };
 
-      return () => {
-        mediaQuery.revert();
+    const requestUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
 
-        gsap.set([previousSection, nextSection], {
-          clearProps: "opacity,transform,visibility",
-        });
-      };
-    },
-    {
-      dependencies: [
-        from,
-        to,
-        start,
-        end,
-        fadeInNext,
-        
-      ],
-    }
-  );
+    update();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    finePointer.addEventListener("change", requestUpdate);
+    reducedMotion.addEventListener("change", requestUpdate);
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+      finePointer.removeEventListener("change", requestUpdate);
+      reducedMotion.removeEventListener("change", requestUpdate);
+      clear();
+    };
+  }, [from, to]);
 
   return null;
 }

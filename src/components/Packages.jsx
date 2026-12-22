@@ -459,7 +459,7 @@ function PackageCard({
 export default function Packages() {
   return (
     <section
-      id="packages"
+      // id="packages"
       className="
         min-h-screen
 

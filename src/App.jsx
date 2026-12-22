@@ -1,17 +1,20 @@
-import { useEffect } from "react";
+import { lazy, useEffect } from "react";
 
 import SiteNavbar from "./components/SiteNavbar";
 
 import HomeHero from "./components/Home-section";
 import QuoteReveal from "./components/QuoteReveal";
-import WhatWeDo from "./components/WhatWeDo";
-import Examples from "./components/Examples";
-import Packages from "./components/Packages";
-import Process from "./components/Process";
-import AboutUs from "./components/AboutUs";
-import Testimonials from "./components/Testimonials";
-import FAQ from "./components/FAQ";
-import ContactUs from "./components/ContactUs";
+
+import DeferredSection from "./components/DeferredSection";
+
+const WhatWeDo = lazy(() => import("./components/WhatWeDo"));
+const Examples = lazy(() => import("./components/Examples"));
+const Packages = lazy(() => import("./components/Packages"));
+const Process = lazy(() => import("./components/Process"));
+const AboutUs = lazy(() => import("./components/AboutUs"));
+const Testimonials = lazy(() => import("./components/Testimonials"));
+const FAQ = lazy(() => import("./components/FAQ"));
+const ContactUs = lazy(() => import("./components/ContactUs"));
 
 import Footer from "./components/Footer";
 
@@ -20,9 +23,9 @@ import ScrollFadeTransition from "./components/ScrollFadeTransition";
 import BackToTopButton from "./components/BackToTopButton";
 import ScrollProgressBar from "./components/ScrollProgressBar";
 
-import QuoteBaldwin from "./components/QuoteBaldwin";
-import QuoteAtlas from "./components/QuoteAtlas";
-import QuoteAngelou from "./components/QuoteAngelou";
+const QuoteBaldwin = lazy(() => import("./components/QuoteBaldwin"));
+const QuoteAtlas = lazy(() => import("./components/QuoteAtlas"));
+const QuoteAngelou = lazy(() => import("./components/QuoteAngelou"));
 
 import { scrollToHashSection } from "./utils/scrollToHashSection";
 
@@ -133,33 +136,54 @@ export default function App() {
 
           FinalCTA is intentionally NOT used.
       ===================================================== */}
-
       <main id="main-content">
         <HomeHero />
 
         <QuoteReveal />
 
-        <WhatWeDo />
+        <DeferredSection id="what-we-do" minHeight={900}>
+          <WhatWeDo />
+        </DeferredSection>
 
-        <Examples />
+        <DeferredSection id="examples" minHeight={1200}>
+          <Examples />
+        </DeferredSection>
 
-        <QuoteBaldwin />
+        <DeferredSection minHeight="100svh">
+          <QuoteBaldwin />
+        </DeferredSection>
 
-        <Packages />
+        <DeferredSection id="packages" minHeight={900}>
+          <Packages />
+        </DeferredSection>
 
-        <Process />
+        <DeferredSection id="process" minHeight={900}>
+          <Process />
+        </DeferredSection>
 
-        <QuoteAtlas />
+        <DeferredSection minHeight="100svh">
+          <QuoteAtlas />
+        </DeferredSection>
 
-        <AboutUs />
+        <DeferredSection id="about-us" minHeight={900}>
+          <AboutUs />
+        </DeferredSection>
 
-        <Testimonials />
+        <DeferredSection id="testimonials" minHeight={700}>
+          <Testimonials />
+        </DeferredSection>
 
-        <FAQ />
+        <DeferredSection id="faq" minHeight={800}>
+          <FAQ />
+        </DeferredSection>
 
-        <QuoteAngelou />
+        <DeferredSection minHeight="100svh">
+          <QuoteAngelou />
+        </DeferredSection>
 
-        <ContactUs />
+        <DeferredSection id="contact-us" minHeight={900}>
+          <ContactUs />
+        </DeferredSection>
       </main>
 
       {/* =====================================================

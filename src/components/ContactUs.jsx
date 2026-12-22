@@ -265,7 +265,7 @@ export default function ContactUs() {
 
   return (
     <section
-      id="contact-us"
+      // id="contact-us"
       data-cursor-theme="dark"
       className="
         min-h-screen

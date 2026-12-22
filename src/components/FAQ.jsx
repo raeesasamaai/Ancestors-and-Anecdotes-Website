@@ -55,7 +55,7 @@ export default function FAQ() {
 
   return (
     <section
-      id="faq"
+      // id="faq"
       data-cursor-theme="dark"
       className="
         min-h-screen

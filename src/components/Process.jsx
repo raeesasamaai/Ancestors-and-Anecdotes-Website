@@ -106,7 +106,7 @@ const processSteps = [
 export default function Process() {
   return (
     <section
-      id="process"
+      // id="process"
       data-cursor-theme="dark"
       className="
         min-h-screen

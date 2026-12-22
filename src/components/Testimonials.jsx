@@ -362,7 +362,7 @@ function TestimonialCard({
 export default function Testimonials() {
   return (
     <section
-      id="testimonials"
+      // id="testimonials"
       data-cursor-theme="dark"
       className="
         min-h-screen

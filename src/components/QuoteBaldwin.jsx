@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 
-export default function QuoteAngelou() {
+export default function QuoteBaldwin() {
   const sectionRef = useRef(null);
   const washRef = useRef(null);
   const quoteMarkRef = useRef(null);

@@ -42,6 +42,16 @@ export default function HomeHero() {
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const [loadExtraSlides, setLoadExtraSlides] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setLoadExtraSlides(true);
+    }, 2500);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
   /*
    * Hero background slideshow
    */
@@ -205,11 +215,25 @@ export default function HomeHero() {
         {backgroundImages.map((image, index) => (
           <motion.img
             key={image}
-            src={imageUrl(image, index === 0 ? 1920 : 1280)}
-            alt="Vintage genealogy archive desk"
+                        src={
+              index === 0
+                ? imageUrl(image, 1280)
+                : loadExtraSlides
+                  ? imageUrl(image, 1280)
+                  : undefined
+            }
+            srcSet={
+              index === 0
+                ? `${imageUrl(image, 640)} 640w, ${imageUrl(image, 1024)} 1024w, ${imageUrl(image, 1280)} 1280w, ${imageUrl(image, 1600)} 1600w, ${imageUrl(image, 1920)} 1920w`
+                : loadExtraSlides
+                  ? `${imageUrl(image, 640)} 640w, ${imageUrl(image, 1024)} 1024w, ${imageUrl(image, 1280)} 1280w`
+                  : undefined
+            }
+            sizes="100vw"
             fetchPriority={index === 0 ? "high" : "low"}
             loading={index === 0 ? "eager" : "lazy"}
             decoding="async"
+            alt="Vintage genealogy archive desk"
             className="
               absolute
               inset-0
@@ -881,7 +905,7 @@ export default function HomeHero() {
         }}
         transition={{
           duration: 0.8,
-          delay: 0.6,
+          delay: 0.2,
         }}
       >
         <p

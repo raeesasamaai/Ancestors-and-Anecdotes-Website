@@ -25,7 +25,7 @@ export default function AboutUs() {
 
   return (
     <section
-      id="about-us"
+      // id="about-us"
       data-cursor-theme="dark"
       className="
         scroll-mt-28

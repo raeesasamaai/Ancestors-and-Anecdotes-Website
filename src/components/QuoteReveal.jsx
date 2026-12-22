@@ -1,297 +1,51 @@
-
-import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { useEffect, useRef, useState } from "react";
 
 const quote =
   "Nothing comes from nothing, Thieflet; no story comes from nowhere; new stories are born from old—it is the new combinations that make them new.";
 
 export default function QuoteReveal() {
   const sectionRef = useRef(null);
-  const washRef = useRef(null);
-  const quoteMarkRef = useRef(null);
-  const quoteRef = useRef(null);
-  const authorRef = useRef(null);
-  const labelRef = useRef(null);
-  const labelLineRef = useRef(null);
-  const cornerRef = useRef(null);
 
   // Keep the original word structure and layout.
   const words = quote.split(" ");
 
-  /* =====================================================
-     MATCH THE OTHER QUOTE SECTION ANIMATIONS
+  const [visible, setVisible] = useState(false);
 
-     - Cream background
-     - Dusty rose wash from left to right
-     - Quote fades upward
-     - Author fades upward
-     - Quote mark scales into view
-     - Reverses when scrolling back
-     - No pinning or word-by-word reveal
+  /* =====================================================
+     REVEAL ON SCROLL
+
+     Starts when the top of the section reaches 82% of the
+     screen height. This matches the old GSAP trigger
+     "top 82%". Reverses when you scroll back up.
   ===================================================== */
 
-  useGSAP(
-    () => {
-      const section = sectionRef.current;
-      const wash = washRef.current;
-      const quoteMark = quoteMarkRef.current;
-      const quoteElement = quoteRef.current;
-      const author = authorRef.current;
-      const label = labelRef.current;
-      const labelLine = labelLineRef.current;
-      const corner = cornerRef.current;
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return undefined;
 
-      if (
-        !section ||
-        !wash ||
-        !quoteMark ||
-        !quoteElement ||
-        !author ||
-        !label ||
-        !labelLine ||
-        !corner
-      ) {
-        return;
-      }
-
-      const mediaQuery = gsap.matchMedia();
-
-      /* =====================================================
-         NORMAL MOTION
-
-         Uses the same trigger, duration, and easing
-         as QuoteBaldwin, QuoteAtlas, and QuoteAngelou.
-      ===================================================== */
-
-      mediaQuery.add(
-        "(prefers-reduced-motion: no-preference)",
-        () => {
-          const timeline = gsap.timeline({
-            paused: true,
-          });
-
-          timeline
-            /* -----------------------------------------
-               BACKGROUND COLOR WASH
-            ----------------------------------------- */
-            .fromTo(
-              wash,
-              {
-                scaleX: 0,
-                transformOrigin: "left center",
-              },
-              {
-                scaleX: 1,
-                duration: 1.35,
-                ease: "power4.inOut",
-              },
-              0
-            )
-
-            /* -----------------------------------------
-               QUOTE TEXT COLOR
-            ----------------------------------------- */
-            .to(
-              quoteElement,
-              {
-                color: "#FFF6E8",
-                duration: 0.8,
-                ease: "power2.out",
-              },
-              0.45
-            )
-
-            /* -----------------------------------------
-               AUTHOR COLOR
-            ----------------------------------------- */
-            .to(
-              author,
-              {
-                color: "#F5E6CC",
-                duration: 0.8,
-                ease: "power2.out",
-              },
-              0.5
-            )
-
-            /* -----------------------------------------
-               SECTION LABEL COLOR
-            ----------------------------------------- */
-            .to(
-              label,
-              {
-                color: "#FFF6E8",
-                duration: 0.8,
-                ease: "power2.out",
-              },
-              0.45
-            )
-
-            /* -----------------------------------------
-               LABEL DECORATIVE LINE
-            ----------------------------------------- */
-            .to(
-              labelLine,
-              {
-                backgroundColor: "#FFF6E8",
-                duration: 0.8,
-                ease: "power2.out",
-              },
-              0.45
-            )
-
-            /* -----------------------------------------
-               DECORATIVE CORNER COLOR
-            ----------------------------------------- */
-            .to(
-              corner,
-              {
-                borderColor: "rgba(255,246,232,0.3)",
-                duration: 0.8,
-                ease: "power2.out",
-              },
-              0.45
-            )
-
-            /* -----------------------------------------
-               QUOTE FADE AND SLIDE
-            ----------------------------------------- */
-            .fromTo(
-              quoteElement,
-              {
-                y: 35,
-                opacity: 0,
-              },
-              {
-                y: 0,
-                opacity: 1,
-                duration: 0.9,
-                ease: "power3.out",
-              },
-              0.45
-            )
-
-            /* -----------------------------------------
-               AUTHOR FADE AND SLIDE
-            ----------------------------------------- */
-            .fromTo(
-              author,
-              {
-                y: 18,
-                opacity: 0,
-              },
-              {
-                y: 0,
-                opacity: 1,
-                duration: 0.65,
-                ease: "power3.out",
-              },
-              0.85
-            )
-
-            /* -----------------------------------------
-               OPENING QUOTE MARK
-            ----------------------------------------- */
-            .fromTo(
-              quoteMark,
-              {
-                opacity: 0,
-                scale: 0.7,
-                transformOrigin: "left center",
-              },
-              {
-                opacity: 1,
-                scale: 1,
-                duration: 0.6,
-                ease: "back.out(1.5)",
-              },
-              0.45
-            );
-
-          /* -----------------------------------------
-             SAME SCROLL TRIGGER AS OTHER QUOTES
-          ----------------------------------------- */
-
-          const trigger = ScrollTrigger.create({
-            trigger: section,
-            start: "top 82%",
-            animation: timeline,
-            toggleActions: "play none none reverse",
-            invalidateOnRefresh: true,
-          });
-
-          return () => {
-            trigger.kill();
-            timeline.kill();
-          };
-        }
-      );
-
-      /* =====================================================
-         REDUCED MOTION
-
-         Show the finished colour scheme and all text
-         immediately without animation.
-      ===================================================== */
-
-      mediaQuery.add(
-        "(prefers-reduced-motion: reduce)",
-        () => {
-          gsap.set(wash, {
-            scaleX: 1,
-            transformOrigin: "left center",
-          });
-
-          gsap.set(quoteElement, {
-            color: "#FFF6E8",
-            opacity: 1,
-            y: 0,
-          });
-
-          gsap.set(author, {
-            color: "#F5E6CC",
-            opacity: 1,
-            y: 0,
-          });
-
-          gsap.set(quoteMark, {
-            opacity: 1,
-            scale: 1,
-          });
-
-          gsap.set(label, {
-            color: "#FFF6E8",
-          });
-
-          gsap.set(labelLine, {
-            backgroundColor: "#FFF6E8",
-          });
-
-          gsap.set(corner, {
-            borderColor: "rgba(255,246,232,0.3)",
-          });
-        }
-      );
-
-      return () => {
-        mediaQuery.revert();
-      };
-    },
-    {
-      scope: sectionRef,
+    if (!("IntersectionObserver" in window)) {
+      setVisible(true);
+      return undefined;
     }
-  );
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisible(entry.isIntersecting),
+      { rootMargin: "0px 0px -18% 0px", threshold: 0 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
       ref={sectionRef}
       id="quote"
       data-cursor-theme="light"
-      className="
+      className={`
+        quote-reveal
+        ${visible ? "is-visible" : ""}
+
         relative
         z-10
 
@@ -332,7 +86,7 @@ export default function QuoteReveal() {
         [@media(max-width:1023px)_and_(orientation:landscape)_and_(max-height:600px)]:!overflow-visible
         [@media(max-width:1023px)_and_(orientation:landscape)_and_(max-height:600px)]:!px-8
         [@media(max-width:1023px)_and_(orientation:landscape)_and_(max-height:600px)]:!py-6
-      "
+      `}
     >
       {/* ========================================
           COLOR WASH
@@ -342,16 +96,13 @@ export default function QuoteReveal() {
       ======================================== */}
 
       <div
-        ref={washRef}
         aria-hidden="true"
         className="
+          quote-reveal__wash
           pointer-events-none
           absolute
           inset-0
           z-0
-
-          origin-left
-          scale-x-0
 
           bg-[#9C645E]
         "
@@ -394,9 +145,9 @@ export default function QuoteReveal() {
           "
         >
           <span
-            ref={labelLineRef}
             aria-hidden="true"
             className="
+              quote-reveal__line
               block
               h-px
               w-10
@@ -410,10 +161,9 @@ export default function QuoteReveal() {
           />
 
           <p
-            ref={labelRef}
             className="
               section-body
-
+              quote-reveal__label
               text-[0.9rem]
               font-bold
               uppercase
@@ -442,11 +192,10 @@ export default function QuoteReveal() {
           className="m-0"
         >
           <p
-            ref={quoteRef}
             aria-hidden="true"
             className="
               m-0
-
+              quote-reveal__text
               max-w-[1400px]
 
               font-['Book_Antiqua','Palatino_Linotype',Palatino,serif]
@@ -474,11 +223,10 @@ export default function QuoteReveal() {
             ======================================== */}
 
             <span
-              ref={quoteMarkRef}
               aria-hidden="true"
               className="
                 quote-word
-
+                quote-reveal__mark
                 mb-5
                 block
 
@@ -537,11 +285,10 @@ export default function QuoteReveal() {
           ======================================== */}
 
           <footer
-            ref={authorRef}
             aria-hidden="true"
             className="
               quote-author
-
+              quote-reveal__author
               mt-7
 
               flex
@@ -607,14 +354,13 @@ export default function QuoteReveal() {
       ======================================== */}
 
       <div
-        ref={cornerRef}
         aria-hidden="true"
         className="
           absolute
           bottom-6
           right-6
           z-20
-
+          quote-reveal__corner
           hidden
 
           h-16

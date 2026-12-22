@@ -4,7 +4,7 @@ import { imageUrl } from "../utils/imageUrl";
 export default function WhatWeDo() {
   return (
     <section
-      id="what-we-do"
+      // id="what-we-do"
       className="
         min-h-screen
         bg-[#F5E6CC]
