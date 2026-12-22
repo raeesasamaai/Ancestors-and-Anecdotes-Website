@@ -1,5 +1,5 @@
 import ScrollReveal from "./ScrollReveal";
-
+import { imageUrl } from "../utils/imageUrl";
 
 /* =========================================================
    TESTIMONIAL DATA
@@ -250,7 +250,10 @@ function TestimonialCard({
 
           <img
             src={
-              testimonial.image
+              imageUrl(
+                testimonial.image,
+                96
+              )
             }
             alt={
               testimonial.imageAlt

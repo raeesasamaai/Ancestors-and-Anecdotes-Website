@@ -1,18 +1,21 @@
+import { imageUrl } from "../utils/imageUrl";
+
 const lightLogo = {
   src: "/Images/LogoLightModeFinal.png",
   width: 1206,
-  height: 1221,
+  height: 1178,
 };
 
 export default function NavbarBrand({ image = lightLogo }) {
   return (
     <span className="flex items-center gap-2.5">
       <img
-        src={image.src}
+        src={imageUrl(image.src, 96)}
         alt=""
         width={image.width}
         height={image.height}
-        loading="lazy"
+        loading="eager"
+        fetchPriority="high"
         style={{ aspectRatio: `${image.width} / ${image.height}` }}
         className="h-auto w-12 shrink-0"
       />

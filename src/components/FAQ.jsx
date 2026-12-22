@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ScrollReveal from "./ScrollReveal";
+import { imageUrl } from "../utils/imageUrl";
 
 
 const faqItems = [
@@ -225,8 +226,10 @@ export default function FAQ() {
             >
               <img
                 data-cursor-theme="light"
-                src="/Images/Sarah's-parents'-wedding.jpg"
+                src={imageUrl("/Images/Sarah's-parents'-wedding.jpg", 700)}
                 alt="Historical family photographs, handwritten records, and archived documents"
+                width={988}
+                height={1288}
                 loading="lazy"
                 decoding="async"
                 className="

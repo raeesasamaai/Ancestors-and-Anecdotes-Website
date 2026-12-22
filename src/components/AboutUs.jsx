@@ -1,4 +1,5 @@
 import ScrollReveal from "./ScrollReveal";
+import { imageUrl } from "../utils/imageUrl";
 
 
 export default function AboutUs() {
@@ -185,8 +186,10 @@ export default function AboutUs() {
               "
             >
               <img
-                src="/Images/Childhood-photo-of-Sarah.jpg"
+                src={imageUrl("/Images/Childhood-photo-of-Sarah.jpg", 800)}
                 alt="Sarah, co-founder of Ancestors and Anecdotes"
+                width={1765}
+                height={1177}
                 loading="lazy"
                 decoding="async"
                 className="
@@ -317,8 +320,10 @@ export default function AboutUs() {
               "
             >
               <img
-                src="/Images/Childhood-photo-of-Matthew.jpg"
+                src={imageUrl("/Images/Childhood-photo-of-Matthew.jpg", 800)}
                 alt="Matthew, co-founder of Ancestors and Anecdotes"
+                width={1468}
+                height={1165}
                 loading="lazy"
                 decoding="async"
                 className="
@@ -482,8 +487,10 @@ export default function AboutUs() {
             "
           >
             <img
-              src="/Images/Sarah-and-Matthew.jpeg"
+              src={imageUrl("/Images/Sarah-and-Matthew.jpeg", 800)}
               alt="Sarah and Matthew from Ancestors and Anecdotes"
+              width={1024}
+              height={769}
               loading="lazy"
               decoding="async"
               className="

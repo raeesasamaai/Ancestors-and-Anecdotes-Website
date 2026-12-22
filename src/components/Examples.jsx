@@ -15,6 +15,7 @@ import { createPortal } from "react-dom";
 import { PageFlip } from "../vendor/page-flip.js";
 import "../vendor/page-flip.css";
 import ScrollReveal from "./ScrollReveal";
+import { imageUrl } from "../utils/imageUrl";
 
 
 /* =========================================================
@@ -642,7 +643,7 @@ function FamilyHistoryReader({ pages, alt, pageIndex, onPageChange, onClose }) {
           {failedSource === source ? (
             <p role="status" className="flex h-full items-center justify-center p-4 text-center font-body">Preview page {pageIndex + 1} is unavailable.</p>
           ) : (
-            <img key={source} src={source} alt={`${alt || "Family history document"} — page ${pageIndex + 1}`} draggable={false} decoding="async" onError={() => setFailedSource(source)} className="pointer-events-none block h-full w-full object-contain" />
+            <img key={source} src={imageUrl(source, 1000)} alt={`${alt || "Family history document"} — page ${pageIndex + 1}`} draggable={false} decoding="async" onError={() => setFailedSource(source)} className="pointer-events-none block h-full w-full object-contain" />
           )}
         </div>
       </div>
@@ -3157,20 +3158,23 @@ function ExampleCard({
         {/* IMAGE */}
 
         {card.youtubeSrc ? (
-          <iframe
-            src={card.youtubeSrc}
-            title={card.alt}
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-            tabIndex={-1}
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full bg-black"
+          <img
+            src={imageUrl("/Images/Family-History-Document-Cover-Example.png", 800)}
+            alt={card.alt}
+            loading="lazy"
+            decoding="async"
+            className="pointer-events-none absolute inset-0 h-full w-full bg-black object-cover object-center
+
+              transition-transform
+              duration-700
+
+              group-hover:scale-110
+              group-focus-within:scale-110"
           />
+          
         ) : (
           <img
-            src={card.image}
+            src={imageUrl(card.image, 700)}
             alt={card.alt}
             loading="lazy"
             decoding="async"
@@ -3391,21 +3395,26 @@ function ExampleCard({
     >
       {/* IMAGE */}
 
-      {card.youtubeSrc ? (
-        <iframe
-          src={card.youtubeSrc}
-          title={card.alt}
-          frameBorder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-          tabIndex={-1}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full bg-black"
+            {card.youtubeSrc ? (
+        <img
+          src={imageUrl("/Images/Family-History-Document-Cover-Example.png", 800)}
+          alt={card.alt}
+          loading="lazy"
+          decoding="async"
+          className="
+            pointer-events-none
+            absolute
+            inset-0
+            h-full
+            w-full
+            bg-black
+            object-cover
+            object-center
+          "
         />
       ) : (
         <img
-          src={card.image}
+          src={imageUrl(card.image, 700)}
           alt={card.alt}
           loading="lazy"
           decoding="async"

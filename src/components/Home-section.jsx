@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { scrollToHashSection } from "../utils/scrollToHashSection";
 import NavbarBrand from "./NavbarBrand";
+import { imageUrl } from "../utils/imageUrl";
 
 const homeLogo = {
   src: "/Images/LogoDarkModeFinal.png",
@@ -204,9 +205,10 @@ export default function HomeHero() {
         {backgroundImages.map((image, index) => (
           <motion.img
             key={image}
-            src={image}
+            src={imageUrl(image, index === 0 ? 1920 : 1280)}
             alt="Vintage genealogy archive desk"
-            fetchPriority="high"
+            fetchPriority={index === 0 ? "high" : "low"}
+            loading={index === 0 ? "eager" : "lazy"}
             decoding="async"
             className="
               absolute
@@ -703,8 +705,9 @@ export default function HomeHero() {
           [@media(min-width:768px)_and_(max-width:1023px)_and_(orientation:landscape)_and_(max-height:600px)]:right-[56px]
         "
       >
-        <motion.h1
-          className="
+          <h1
+            className="
+            hero-enter
             font-section
             text-[clamp(3.4rem,10vw,2.9rem)]
             font-normal
@@ -722,19 +725,6 @@ export default function HomeHero() {
             [@media(max-width:1023px)_and_(orientation:landscape)_and_(max-height:600px)]:text-[clamp(1.8rem,4.1vw,2.3rem)]
             [@media(max-width:1023px)_and_(orientation:landscape)_and_(max-height:600px)]:leading-none
           "
-          initial={{
-            x: -100,
-            opacity: 0,
-          }}
-          animate={{
-            x: 0,
-            opacity: 1,
-          }}
-          transition={{
-            duration: 1,
-            ease: "easeOut",
-            delay: 0.4,
-          }}
         >
           {/* ========================================
                 MOBILE PORTRAIT HEADING
@@ -799,10 +789,11 @@ export default function HomeHero() {
                 Are Waiting To Be Told
               </span>
             </span>
-        </motion.h1>
+        </h1>
 
-        <motion.p
+        <p
           className="
+            hero-enter
             mt-5
             max-w-[20rem]
             font-body
@@ -827,19 +818,6 @@ export default function HomeHero() {
             [@media(max-width:1023px)_and_(orientation:landscape)_and_(max-height:600px)]:text-[0.95rem]
             [@media(max-width:1023px)_and_(orientation:landscape)_and_(max-height:600px)]:leading-[1.3]
           "
-          initial={{
-            x: -90,
-            opacity: 0,
-          }}
-          animate={{
-            x: 0,
-            opacity: 1,
-          }}
-          transition={{
-            duration: 0.9,
-            ease: "easeOut",
-            delay: 0.5,
-          }}
         >
           <span
             className="
@@ -865,7 +843,7 @@ export default function HomeHero() {
             Personalized genealogy research to uncover, preserve,
             and share the stories behind your ancestry.
           </span>
-        </motion.p>
+        </p>
       </div>
 
       {/* ========================================

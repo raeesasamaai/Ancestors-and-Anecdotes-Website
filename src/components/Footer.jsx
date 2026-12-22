@@ -1,3 +1,5 @@
+import { imageUrl } from "../utils/imageUrl";
+
 function LinkUnderline() {
   return (
     <span
@@ -322,13 +324,13 @@ export default function Footer({
               "
             >
               <img
-                src="/Images/LogoLightModeFinal.png"
+                src={imageUrl("/Images/LogoLightModeFinal.png", 96)}
                 alt=""
                 width={1206}
-                height={1221}
+                height={1178}
                 loading="lazy"
                 decoding="async"
-                style={{ aspectRatio: "1206 / 1221" }}
+                style={{ aspectRatio: "1206 / 1178" }}
                 className="
                   h-[85px]
                   w-auto

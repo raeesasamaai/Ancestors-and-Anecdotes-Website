@@ -1,4 +1,5 @@
 import ScrollReveal from "./ScrollReveal";
+import { imageUrl } from "../utils/imageUrl";
 
 export default function WhatWeDo() {
   return (
@@ -127,7 +128,7 @@ export default function WhatWeDo() {
             "
           >
             <img
-              src="/Images/Matthew's-maternal-great-grandmother's-wedding.jpg"
+              src={imageUrl("/Images/Matthew's-maternal-great-grandmother's-wedding.jpg", 600)}
               data-cursor-theme="light"
               alt="Historical family records used for genealogy research"
               loading="lazy"
@@ -224,7 +225,7 @@ export default function WhatWeDo() {
             "
           >
             <img
-              src="/Images/Sarah's-paternal-grandmother-with-fellow-servicemen-during-WW2.jpg"
+              src={imageUrl("/Images/Sarah's-paternal-grandmother-with-fellow-servicemen-during-WW2.jpg", 600)}
               data-cursor-theme="light"
               alt="Historical family photographs used to create family tree charts"
               loading="lazy"
@@ -324,7 +325,7 @@ export default function WhatWeDo() {
             "
           >
             <img
-              src="/Images/Matthew's-mom-as-a-child-with-Father-Christmas.jpg"
+              src={imageUrl("/Images/Matthew's-mom-as-a-child-with-Father-Christmas.jpg", 600)}
               data-cursor-theme="light"
               alt="Family history materials preserved as part of a genealogy story"
               loading="lazy"
